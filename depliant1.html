@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Dépliant interactif</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background:#f5f5f5;
+}
+
+.container{
+    margin-top:40px;
+}
+
+.panels{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:20px 0;
+}
+
+.panels img{
+    width:250px;
+    height:auto;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:transform 0.4s;
+}
+
+.hidden{
+    display:none;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#333;
+    color:white;
+    font-size:14px;
+}
+
+button:hover{
+    background:#555;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Dépliant interactif</h2>
+
+<div class="container">
+
+    <!-- PANNEAUX -->
+    <div class="panels">
+        <img id="panel1" src="int-gauche.png">
+        <img id="panel2" src="int-centre.png" class="hidden">
+        <img id="panel3" src="int-droit.png" class="hidden">
+
+        <img id="back1" src="ext-gauche.png" class="hidden">
+        <img id="back2" src="ext-centre.png" class="hidden">
+        <img id="back3" src="ext-droit.png" class="hidden">
+    </div>
+
+    <!-- BOUTONS -->
+    <div>
+        <button onclick="ouvrir()">Ouvrir</button>
+        <button onclick="retourner()">Retourner</button>
+        <button onclick="fermer()">Fermer</button>
+    </div>
+
+</div>
+
+<script>
+
+function ouvrir(){
+    document.getElementById("panel2").classList.remove("hidden");
+    document.getElementById("panel3").classList.remove("hidden");
+
+    document.getElementById("back1").classList.add("hidden");
+    document.getElementById("back2").classList.add("hidden");
+    document.getElementById("back3").classList.add("hidden");
+}
+
+function retourner(){
+    document.getElementById("panel1").classList.add("hidden");
+    document.getElementById("panel2").classList.add("hidden");
+    document.getElementById("panel3").classList.add("hidden");
+
+    document.getElementById("back1").classList.remove("hidden");
+    document.getElementById("back2").classList.remove("hidden");
+    document.getElementById("back3").classList.remove("hidden");
+}
+
+function fermer(){
+    document.getElementById("panel1").classList.remove("hidden");
+
+    document.getElementById("panel2").classList.add("hidden");
+    document.getElementById("panel3").classList.add("hidden");
+    document.getElementById("back1").classList.add("hidden");
+    document.getElementById("back2").classList.add("hidden");
+    document.getElementById("back3").classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
